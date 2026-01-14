@@ -234,6 +234,15 @@ func start() -> void:
 		Engine.emit_signal("_lib_register_mod", self)
 		# Build a dictionary of input shortcut definitions for _lib
 		make_lib_configs()
+		var _lib_mod_meta = Global.API.ModRegistry.get_mod_info("CreepyCre._Lib").mod_meta
+		if _lib_mod_meta != null:
+			if compare_semver("1.1.2", _lib_mod_meta["version"]):
+				var update_checker = Global.API.UpdateChecker
+				
+				update_checker.register(Global.API.UpdateChecker.builder()\
+														.fetcher(update_checker.github_fetcher("uchideshi34", "ExportTraceImage"))\
+														.downloader(update_checker.github_downloader("uchideshi34", "ExportTraceImage"))\
+														.build())
 
 	# Find the export window
 	var export_dialog = Global.Editor.Windows["Export"]
