@@ -1,0 +1,8 @@
+{
+    "name": "Export Trace Image",
+    "unique_id": "uchideshi34.ExportTraceImage",
+    "version": "1.1.0",
+    "author": "uchideshi34",
+    "description": "Add feature to export a trace image.",
+    "dd_version": "1.1.0.6",
+}
